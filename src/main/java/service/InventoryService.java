@@ -2,6 +2,7 @@ package service;
 
 import model.Product;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -43,5 +44,15 @@ public class InventoryService {
 
     public Map<String, Product> getAllProducts() {
         return Map.copyOf(products);
+    }
+
+    public List<Product> getProductsAbovePrice(double minPrice) {
+        return products.values().stream()
+                .filter(p -> p.getPrice() > minPrice)
+                .collect(Collectors.toList());
+    }
+
+    public void clearInventory() {
+        products.clear();
     }
 }

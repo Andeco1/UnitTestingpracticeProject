@@ -33,4 +33,17 @@ public class ReportingService {
                 .limit(count)
                 .collect(Collectors.toList());
     }
+
+    public double getAverageProductPrice() {
+        return inventoryService.getAllProducts().values().stream()
+                .mapToDouble(Product::getPrice)
+                .average()
+                .orElse(0.0);
+    }
+
+    public List<Product> getOutOfStockProducts() {
+        return inventoryService.getAllProducts().values().stream()
+                .filter(p -> p.getStockQuantity() == 0)
+                .collect(Collectors.toList());
+    }
 }

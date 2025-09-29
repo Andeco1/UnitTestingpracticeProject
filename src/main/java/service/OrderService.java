@@ -47,15 +47,17 @@ public class OrderService {
         });
     }
 
-    public void cancelOrder(Order order) {
-        System.out.println("Отмена заказа не реализована.");
-    }
 
     public double calculateCartPrice(Map<String, Integer> itemsToOrder) {
-        return itemsToOrder.entrySet().stream().mapToDouble(entry -> {
-            return inventoryService.findProductById(entry.getKey())
-                    .map(p -> p.getPrice() * entry.getValue())
-                    .orElse(0.0);
-        }).sum();
+        return itemsToOrder.entrySet().stream()
+                .mapToDouble(entry -> inventoryService.findProductById(entry.getKey())
+                        .map(product -> product.getPrice() * product.getStockQuantity())
+                        .orElse(0.0))
+                .sum();
     }
+
+    public int calculateTotalItems(Map<String, Integer> itemsToOrder) {
+        return itemsToOrder.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
 }

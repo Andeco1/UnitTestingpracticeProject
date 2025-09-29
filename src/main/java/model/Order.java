@@ -17,4 +17,16 @@ public class Order {
     public String toString() {
         return "Order{" + "orderId=" + orderId + ", items=" + items.size() + ", totalPrice=" + totalPrice + '}';
     }
+
+    public long getOrderId() {
+        return orderId;
+    }
+
+    public Map<Product, Integer> getItems() {
+        return items;
+    }
+
+    public double getTotalPrice() {
+        return totalPrice;
+    }
 }
